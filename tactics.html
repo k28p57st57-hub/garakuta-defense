@@ -76,7 +76,7 @@ function getParty(){try{const p=JSON.parse(localStorage.getItem('garakutars.part
 function recordFigure(id){try{const o=JSON.parse(localStorage.getItem('garakutars.owned.v1')||'{"g":1,"f":1,"d":1}');o[id]=(o[id]||0)+1;localStorage.setItem('garakutars.owned.v1',JSON.stringify(o))}catch(e){}}
 let inspectedEnemy=null,basicMode=false;let units,enemies,deck,hand,discard,turn,energy,selected,chosen,extraTarget,done,serial,logs;let use3d=true,deploying=false,wave=1;
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function actor(id,n,x,y,hp,mv,icon){return{id,n,x,y,hp,max:hp,mv,left:mv,icon,block:0,boost:0,atk:({g:6,f:5,d:7,r:5,b:7}[id]||0),range:({f:3,d:2,r:2}[id]||1),attacked:false}}
+function actor(id,n,x,y,hp,mv,icon){return{id,n,x,y,hp,max:hp,mv,left:mv,icon,block:0,boost:0,atk:({g:3,f:2,d:4,r:2,b:4}[id]||0),range:({f:3,d:2,r:2}[id]||1),attacked:false}}
 function spawn(x,y,hp=12){if(!at(x,y))enemies.push({...actor('e'+serial++,'廃材兵',x,y,hp,1,'⚙'),atk:5,stop:false})}
 function alive(a){return a.hp>0}function all(){return [...units,...enemies].filter(alive)}function at(x,y){return all().find(a=>a.x===x&&a.y===y)}
 function say(s){logs.unshift(s)}function draw(n){while(n--){if(!deck.length)deck=shuffle(discard.splice(0));if(!deck.length)break;hand.push(deck.pop())}}
